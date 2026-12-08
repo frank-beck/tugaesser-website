@@ -50,6 +50,20 @@
     letter-spacing: 0.18em;
   }
 
+  /* Monat am Kapitel: macht abgeschlossene Kapitel zum Rückblick. Ohne ihn
+     liest sich „Kein Rezept. Kein Kessel.“ in 03 als heutiger Stand. */
+  .kicker-datum {
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  /* Bei 320 px passt „Bestandsaufnahme · August 2026“ nicht in eine Zeile —
+     ohne Umbruch lief die Seite 17 px quer über. */
+  .kicker:has(.kicker-datum) {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
   .kicker-strich {
     width: 28px;
     height: 4px;
@@ -413,6 +427,37 @@
     .inventur li {
       color: transparent;
       -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.85);
+    }
+  }
+
+  /* ------------------------------------------------- Logbuch (Kapitel 06) */
+  .logbuch li {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    border-top: 1px solid rgb(1 53 101 / 0.2);
+    padding-block: 1rem;
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .logbuch li:last-child {
+    border-bottom: 1px solid rgb(1 53 101 / 0.2);
+  }
+
+  .logbuch time {
+    color: #7a1618;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 640px) {
+    .logbuch li {
+      grid-template-columns: 9rem 1fr;
+      align-items: baseline;
     }
   }
 
@@ -843,45 +888,4 @@
       animation-range: exit 10% exit 80%;
     }
   }
-}
-
-/*
-  DAS LOGO SETZT SICH ZUSAMMEN. Die Bewegung rechnet das Skript („Logo-Zoom“)
-  über die viewBox des Inline-SVG — hier nur die Bühne. `data-zoom` setzt das
-  Skript, und nur ohne reduzierte Bewegung; sonst steht das Logo fertig da.
-
-  Vorher: CSS `transform: scale(36)` am Logo. Auf dem iPhone waren die
-  Ä-Punkte am Anfang pixelig — Safari rastert die Ebene in Normalgröße und
-  vergrößert das Rasterbild (30.09.2026).
-
-  DIE BÜHNE IST 220dvh HOCH, das Bild darin klebt. Nicht verlängern: die
-  frühere 420vh-Sequenz im Auftakt ist genau an der Länge gescheitert.
-  `overflow: clip`, nicht `hidden` (kein eigener Scrollport).
-*/
-[data-zoom] {
-  height: 220dvh;
-}
-
-/* Sprungziel unten in der Bühne, eine Bildschirmhöhe hoch: dort steht das
-   Logo fertig. */
-[data-zoom] [data-logo-anker] {
-  position: absolute;
-  bottom: 0;
-  height: calc(100dvh - 64px);
-}
-
-[data-zoom] [data-logo-bild] {
-  position: sticky;
-  top: 64px;
-  height: calc(100dvh - 64px);
-  padding: 0;
-  overflow: clip;
-}
-
-[data-zoom] [data-logo] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
 }

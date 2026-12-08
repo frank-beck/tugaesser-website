@@ -49,10 +49,10 @@ unbehandelt, Text nie auf Foto) — gelten nur für main, bis entschieden ist.
   waagerecht — man kam nicht vorbei. Jetzt `overflow-x` mit `scroll-snap`;
   senkrecht scrollt die Seite einfach weiter. Handy: Karten 80vw in 4:5, der
   Ausschnitt je Bild steht als `object-[x_y]` am `<img>`.
-- **Logo-Zoom über die viewBox, nicht `transform: scale(36)`** (30.09.2026).
-  Safari rastert eine skalierte Ebene in Normalgröße und vergrößert das
-  Rasterbild — die Ä-Punkte waren auf dem iPhone pixelig. Die viewBox
-  zeichnet jede Stufe als Vektor. Das Logo steht dafür als Inline-SVG im HTML.
+- **Logo-Zoom ist seit 08.12.2026 raus** („nervt“). Die Wortmarke steht still
+  über 05. Falls je wieder ein Zoom: über die viewBox, nicht `transform: scale()`
+  — Safari rastert eine skalierte Ebene in Normalgröße, auf dem iPhone pixelig
+  (30.09.2026). Stand mit Zoom: Commit `5a653db`.
 - **Einblendungen (`data-auftauchen`) nur mit Maus** — auf dem iPhone ruckelte
   die Seite. Galerie und Logo laufen überall. Puls-Punkt animiert nur noch
   transform/opacity (vorher box-shadow = Neuzeichnen je Frame).
@@ -84,7 +84,7 @@ zusammensuchen.
 | Wo | Was |
 |---|---|
 | **Auf dem Auftaktbild** | Ein Bier aus Heilbronn. Für Heilbronn. |
-| **Rechts im Auftakt** | Kein Konzern, kein Chef. — Wer mitmacht, entscheidet mit. Die Idee hat ihre Leute gefunden, das erste Rezept steht. Ob daraus ein Bier wird, liegt an dir. |
+| **Rechts im Auftakt** | Kein Konzern, kein Chef. — Wer mitmacht, entscheidet mit. Die Idee hat ihre Leute gefunden, der erste Sud ist getrunken. Ob daraus eine Brauerei wird, liegt an dir. (seit 08.12.2026; **Instagram-Bio nachziehen**) |
 
 „Bisher gibt es nur die Idee“ stand dort bis 30.09.2026 und war seit den
 Anmeldungen falsch.
@@ -169,6 +169,31 @@ Probesud), „Alles da. Nur kein Ort.“ als Spiegel der Inventur aus 03, Schlus
 - Die Instagram-Folgen 5.2–7 (32 → 36 → 50) fasst die Website zu dieser einen
   Phase zusammen — bewusste Abweichung von „dieselben Phasen“.
 
+### Kapitel 06 „Das erste Glas“ und Stand heute (seit 08.12.2026)
+
+**Drei Ebenen, damit nichts mehr veraltet:**
+
+| Ebene | Wo | Ändern |
+|---|---|---|
+| Kapitel 01–06 | `#phase-NN` | nie mehr umschreiben; neues Kapitel unten anhängen |
+| Logbuch | Ende von 06, `#logbuch`; Link „Zum Logbuch ↓“ unter dem Leitsatz von 06, **nicht** in der Kopfleiste (nur Kapitel) | neuer Meilenstein = neue Zeile **oben** |
+| Stand heute | `#stand`, immer ganz unten vor dem Schluss | laufend (Inventur-Kacheln, Ortsaufruf) |
+
+- **Monat am Kicker** (`.kicker-datum`) für 02–06 — macht sie zum Rückblick.
+  „Kein Rezept. Kein Kessel.“ in 03 sieht falsch aus, ist richtig: Stand August 2026.
+  01 ohne Monat: trägt den aktuellen Statussatz
+- Neues Kapitel: `/06` → `/07` überall (`kapitel-von`), Eintrag in Kopfleiste
+  **und** Klappmenü, Schwelle neu messen (s. u.). `#stand` wandert nicht, steht schon am Ende
+- Kapitelzählung der Seite ≠ Phasen/Reels auf Instagram. Nicht angleichen
+- **Get Tugässer = Verkostung je Sud**, Nummer = Sudnummer (#001, #004 …).
+  #002/#003 gebraut von Andreas und Florian, Verkostung Jan./Feb. 2027 (Frank, 08.12.2026). Vornamen dürfen auf die Seite
+- ⚠️ **Hobbybrauer-Bier: kein Wort von Preis oder Verkauf.** Glasverkauf am 05.12. nicht erwähnen
+- **Fotos vom 05.12. nur ohne erkennbare Gesichter** — keine ausdrückliche
+  Einwilligung der Gäste. `images/sud-001/`, 1400 px, ohne Metadaten.
+  `pullis.jpg`: zwei Gesichter im Hintergrund per Maske weichgezeichnet
+  (Original unverändert in `its_my_life/…/assets/1. Get Tugässer mit Bürgerbier Verkostung/`)
+- H2 in 06 `clamp(2.5rem,…)` statt 3rem: „GETRUNKEN.“ lief bei 320 px 17 px quer über (gemessen 08.12.2026)
+
 ### Design System ab Phase 05 (seit 30.09.2026)
 
 Ab der Wortmarke steht die Seite im **Tugässer Design System 2.1.3**
@@ -181,7 +206,6 @@ Bierdeckel, hier die echte Marke, weil die Leute da sind.
 |---|---|
 | Verlauf Seitengrund → Weiß, 75dvh, ohne Text | `[data-zeichen-verlauf]` vor `#phase-05` |
 | Wortmarke (ohne „74 BIER“), **Vektor-Nachzeichnung** ohne Ä-Punkte | `images/tugaesser-wortmarke-ohne-punkte.svg`, Original in `brand_assets/` |
-| Logo setzt sich zusammen: leer, Punkte fliegen ein, dann Zoom 36 → 1 (exponentiell) | Skript „Logo-Zoom“ (viewBox des Inline-SVG), Bühne in `src/input.css` |
 | Bildmarke in der Kopfleiste, erst am Ende sichtbar | `images/tugaesser-bildmarke.jpeg`, `.leiste-logo` |
 | Stufenloser Wechsel beider Leisten | `src/input.css`, „Der Wechsel ins Design System“ |
 | Public Sans 400/800/900 | `fonts/public-sans.css`, **von Hand gepflegt**, nicht von `fetch-fonts.mjs` |
@@ -194,17 +218,15 @@ Bierdeckel, hier die echte Marke, weil die Leute da sind.
 - **Im Verlauf steht kein Text** — auf halbem Weg ist der Grund mittelgrau, dort
   hätte keine Schriftfarbe Kontrast.
 - **Das Logo auf der Seite ist nachgezeichnet** (Potrace, 30.09.2026): 1,56 %
-  der Logofläche weichen an den Kanten vom JPEG ab. Das JPEG (984 px) wäre beim
-  Zoom unscharf. **Sobald Ralf eine SVG liefert, ersetzen** — die Ä-Punkte sind
+  der Logofläche weichen an den Kanten vom JPEG ab. Das JPEG (984 px) wäre auf
+  großen Schirmen unscharf. **Sobald Ralf eine SVG liefert, ersetzen** — die Ä-Punkte sind
   dann aus ihr zu übernehmen (heute Kreise, Mittelpunkte 418/613 und 451/613,
   r 14,5 in 984×799).
-- **Der Kopfleisten-Link „05“ springt auf `#phase-05-logo`**, einen Anker am
-  Bühnenende — dort steht das Logo fertig. Der Bühnenanfang ist leer; wer dort
-  landet, sieht Weiß und scrollt nicht weiter. `#phase-05` bleibt als Phase für
-  die Markierung in der Leiste.
-- **Die Logo-Bühne ist 220dvh hoch** (Bild klebt, ~120dvh Bewegung). Während
-  der Animation fehlen kurz die Punkte und das Logo ragt über den Rand — mit
-  dem Auftraggeber so abgestimmt, Endzustand regelkonform.
+- Der Kopfleisten-Link „05“ springt auf `#phase-05` (das Logo); den Anker
+  `#phase-05-logo` am Bühnenende gibt es seit 08.12.2026 nicht mehr.
+- **Bürgerbier-Siegel in 06** (`images/siegel-buergerbier-001.svg`): Aufkleber
+  der Kegs von #001, trägt kein „74 BIER“. Eigene weiße Scheibe, steht damit
+  regelkonform „auf Weiß“. Siegel- und Logorechte von Ralf erteilt (Frank, 08.12.2026).
 - **Logo-Regeln aus dem DS:** nur auf Weiß, nicht einfärben, nicht beschneiden.
   Das Siegel trägt „74 BIER“, dessen Status offen ist — deshalb die Wortmarke.
 - **Bildunterschrift „Mitgebracht von einem, der mitmacht.“ nennt bewusst keinen
@@ -371,8 +393,9 @@ Klick führt zum Neuesten, die Erzählung bleibt in ihrer Reihenfolge.
 
 - **Jede neue Phase braucht dort einen Eintrag.** Sonst wächst die Seite nach
   unten, ohne dass man sie erreicht — genau das Problem, das die Leiste löst.
-- **Die Namen stehen ab 1120 px, darunter liegen die Kapitel im Klappmenü**
-  (14.10.2026, `min-[1120px]:` im Markup und dieselbe Schwelle als
+- **Die Namen stehen ab 1200 px, darunter liegen die Kapitel im Klappmenü**
+  (1200 seit 08.12.2026 bei sechs Kapiteln: bei 1180 lief „Mach mit“ 9 px über,
+  bei 1120 37 px; vorher 1120 bei fünf. 14.10.2026, `min-[1200px]:` im Markup und dieselbe Schwelle als
   `matchMedia` im Skript — beide mitziehen). Gemessen: mit Text braucht die
   Zeile 1093 px (Marke 160 + Kapitel 547 + „Folg uns“ 136 + „Mach mit“ 117 +
   Abstände), bei 1024 lief „Mach mit“ 37 px über den Rand. Bei einer sechsten
@@ -393,11 +416,11 @@ Klick führt zum Neuesten, die Erzählung bleibt in ihrer Reihenfolge.
   müsste raten. Die Regel ist stattdessen eindeutig — es gilt die letzte Phase,
   deren Oberkante die Unterkante der Leiste passiert hat.
 
-### Klappmenü unter 1120 px (seit 14.10.2026)
+### Klappmenü unter 1200 px (seit 14.10.2026, Schwelle 08.12.2026)
 
 Burger links neben „Folg uns“/„Mach mit“, Panel über die ganze Breite
 unter der Leiste.
-Einträge „01 Traum“ … „05 Antwort“, Zeilen 55 px hoch (Touch), gemessen
+Einträge „01 Traum“ … „06 Prost“, Zeilen 55 px hoch (Touch), gemessen
 320–1920 ohne Querlauf, Leiste bleibt 64 px.
 
 - **Die Fläche ist deckend `#013565`, ohne `backdrop-filter`** — anders als
